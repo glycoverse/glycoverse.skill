@@ -2,8 +2,10 @@
 
 Use this catalog to translate an analysis request into candidate packages and
 public functions. Search it before implementing an analysis from scratch. The
-names below were checked against the local development-package exports and help
-topics on 2026-07-17; they are discovery hints, not stable signature contracts.
+names below were checked against published release exports and help topics on
+2026-10-19; see the [release baseline](packages.md#release-baseline). Unreleased
+checkout functions are excluded. These are discovery hints, not stable
+signature contracts.
 After selecting candidates, follow [help-resources.md](help-resources.md) to
 verify current arguments, input classes, return values, and deprecations.
 
@@ -11,9 +13,9 @@ verify current arguments, input classes, return values, and deprecations.
 
 - [Ecosystem management](#ecosystem-management): `glycoverse`
 - [Quantitative glyco-omics](#quantitative-glyco-omics): `glyexp`, `glyread`,
-  `glyclean`, `glystats`, `glyvis`
+  `glyhub`, `glyclean`, `glystats`, `glyvis`
 - [Glycan structures and derived biology](#glycan-structures-and-derived-biology):
-  `glyrepr`, `glyparse`, `glymotif`, `glydet`, `glydraw`
+  `glyrepr`, `glyparse`, `glymotif`, `glyrex`, `glydet`, `glydraw`
 - [Databases, annotation, biosynthesis, and function](#databases-annotation-biosynthesis-and-function):
   `glydb`, `glyanno`, `glyenzy`, `glyfun`
 
@@ -21,6 +23,7 @@ verify current arguments, input classes, return values, and deprecations.
 
 | Need | Start with |
 |---|---|
+| Find and load curated public datasets | `glyhub::glyhub_catalog()`, `glyhub::glyhub_load()` |
 | Create or manipulate an experiment container | `glyexp::GlycomicSE()`, `glyexp::GlycoproteomicSE()`, `glyexp::*_col()`, `glyexp::*_row()` |
 | Import search-engine or quantification output | the matching `glyread::read_*()` function |
 | Clean, normalize, impute, filter, batch-correct, or QC data | `glyclean` |
@@ -29,6 +32,7 @@ verify current arguments, input classes, return values, and deprecations.
 | Represent or inspect compositions and structures | `glyrepr` |
 | Parse a textual glycan format | `glyparse` |
 | Detect, count, extract, or visualize glycan motifs | `glymotif` |
+| Query structural patterns with exclusions, repetition, or captures | `glyrex::rex_compile()`, `glyrex::rex_detect()`, `glyrex::rex_match()` |
 | Calculate derived traits or structural meta-properties | `glydet` |
 | Draw SNFG cartoons or place glycans in ggplot2 | `glydraw` |
 | Retrieve known glycans or map GlyTouCan accessions | `glydb` |
@@ -49,20 +53,42 @@ verify current arguments, input classes, return values, and deprecations.
 
 ## Quantitative glyco-omics
 
+### `glyhub`: curated public datasets
+
+- Discover datasets without downloading with `glyhub_catalog()`. Filter its
+  source, experiment type, glycan type, structure availability, quantification,
+  and dimension fields before choosing a dataset ID.
+- Load a dataset with `glyhub_load()` or its catalog-listed `glyhub_*()` loader,
+  such as `glyhub_CPTAC_CCRCC()`. These return `GlycomicSE` or
+  `GlycoproteomicSE` containers; do not use `data()` for external datasets.
+- Downloads use versioned, size- and SHA-256-verified caches. Use `offline`
+  for an already cached dataset; CPTAC loaders also support source archives.
+  Check `glyhub_load()` help for the requested resource and cache options.
+- Read dataset help and `metadata(x)` before preprocessing: assay scale,
+  missingness, normalization, imputation, and sample roles are dataset-specific.
+  CPTAC assays are linearized normalized abundance, not raw MS intensity.
+  Record the package version and data-release provenance separately.
+
 ### `glyexp`: containers and data manipulation
 
 - Create the default experiment containers with `GlycomicSE()` and
   `GlycoproteomicSE()`; test or coerce objects with `is_glycomic_se()`,
   `is_glycoproteomic_se()`, `as_glycomic_se()`, and
   `as_glycoproteomic_se()`.
-- Inspect an experiment with `summarize_experiment()`, `n_samples()`,
-  `n_variables()`, `samples()`, and `variables()`.
+- Access values and annotations with `assay()`, `rowData()`, `colData()`, and
+  `metadata()` (also re-exported by glyexp), and use `dim()`, `rownames()`, and
+  `colnames()` for dimensions and identifiers. Use the `tibble::as_tibble()`
+  method for long-format tables with selected annotations.
+- Read glycan type from `metadata(x)$glycan_type`. In the release baseline,
+  `get_glycan_type()` is a deprecated legacy-container accessor; its support
+  for modern containers is not yet released.
 - Manipulate sample columns with `arrange_col()`, `filter_col()`,
   `mutate_col()`, `rename_col()`, `select_col()`, the `slice_*_col()` family,
   and the `*_join_col()` family. Use the corresponding `*_row()` functions for
   variables. Verify legacy `*_obs()` and `*_var()` aliases before using them.
 - Normalize variable identifiers with `standardize_variable()` and summarize a
-  glycoproteomics experiment as a pseudo-glycome with `as_pseudo_glycome()`.
+  glycoproteomics experiment as a pseudo-glycome with `as_pseudo_glycome()`;
+  use `as_pseudo_glycomes()` for one `GlycomicSE` per glycosite.
 - Use `as_se()`, `from_se()`, and the legacy `experiment()` accessors only when
   current documentation and the object's container generation require them.
 
@@ -84,11 +110,15 @@ table parser:
 ### `glyclean`: preprocessing and quality control
 
 - Run an automatic workflow with `auto_clean()`, or select automatic stages
-  with `auto_aggregate()`, `auto_remove()`, `auto_impute()`,
+  with `auto_remove()`, `auto_impute()`,
   `auto_normalize()`, `auto_correct_batch_effect()`, and `auto_coda()`.
-- Aggregate observations with `aggregate()`; adjust glycopeptide abundance for
+- Aggregate observations with `aggregate()` (replacing deprecated
+  `auto_aggregate()`); adjust glycopeptide abundance for
   protein abundance with `adjust_protein()`; add site-local sequence context
   with `add_site_seq()`.
+- Check aggregation level: structure-aware defaults preserve distinct
+  structures, and `auto_clean()` also aggregates glycomics data. Use `f` for
+  custom aggregation and `seed` for reproducible stochastic preprocessing.
 - Remove constant, rare, low-expression, low-variance, or low-CV variables with
   `remove_constant()`, `remove_rare()`, `remove_low_expr()`,
   `remove_low_var()`, and `remove_low_cv()`.
@@ -110,6 +140,12 @@ table parser:
 
 - Differential analysis: `gly_limma()`, `gly_ttest()`, `gly_wilcox()`,
   `gly_anova()`, `gly_kruskal()`, and covariate-adjusted `gly_ancova()`.
+- Formula-based models, interactions, and custom contrasts:
+  `gly_linear_model()`. Joint tests of correlated or supplied variable sets:
+  `gly_set_test()`.
+- Paired designs: check `subject_col` in `gly_ttest()`, `gly_wilcox()`,
+  `gly_anova()`, and `gly_kruskal()`. Choose `log_transform` against the actual
+  assay scale and each function's documented default to avoid double logging.
 - Effect sizes and result filtering: `gly_fold_change()` and
   `filter_sig_vars()`; extract standardized or underlying results with
   `get_tidy_result()` and `get_raw_result()`.
@@ -142,9 +178,20 @@ table parser:
 - Convert graph tables back to a structure with `structure_from_tibbles()` and
   serialize structures with `structure_to_iupac()`.
 - Simplify or standardize structures with `convert_to_generic()`,
-  `fill_anomer_pos()`, `remove_linkages()`, `remove_substituents()`, and
-  `reduce_structure_level()`; validate or enumerate linkages with
+  `fill_anomer_pos()`, `remove_linkages()`, and `remove_substituents()`;
+  validate or enumerate linkages with
   `valid_linkages()` and `possible_linkages()`.
+- Inspect unresolved topology with `has_floating_parts()`,
+  `has_floating_substituents()`, `structure_floating_parts()`,
+  `structure_floating_substituents()`, and `structure_floating_candidates()`.
+  Assign locations with `localize_floating_parts()` or enumerate compatible
+  assignments with `enumerate_floating_localizations()`.
+- Build structures from arrays with `structure_from_arrays()`; validate and
+  canonicalize graphs with `validate_glycan_graph()`,
+  `validate_glycan_graph_vector()`, `canonicalize_glycan_graph()`, and
+  `canonicalize_glycan_graphs()`; serialize a graph with `graph_to_iupac()`.
+- Discover residue/substituent vocabulary with `available_monosaccharides()`,
+  `available_substituents()`, and `is_known_monosaccharide()`.
 - Apply functions efficiently over structure vectors with `smap()`, `smap2()`,
   `spmap()`, `simap()`, their typed variants, `smap_unique()`, and the
   predicates `ssome()`, `severy()`, and `snone()`.
@@ -157,7 +204,7 @@ table parser:
   GlyCAM IUPAC, pGlyco, or StrucGP: `parse_glycoct()`, `parse_wurcs()`,
   `parse_kcf()`, `parse_linucs()`, `parse_linear_code()`,
   `parse_glycam_iupac()`, `parse_pglyco_struc()`, or
-  `parse_strucgp_struc()`.
+  `parse_strucgp_struc()`. Parse GlycoWorkbench with `parse_gwb()`.
 - Parse the appropriate IUPAC dialect with `parse_iupac_condensed()`,
   `parse_iupac_extended()`, `parse_iupac_compact()`, or
   `parse_iupac_short()`.
@@ -170,12 +217,33 @@ table parser:
 - Extract all substructures or branch motifs with `extract_motif()` and
   `extract_branch_motif()`; generate motif specifications with
   `dynamic_motifs()` and `branch_motifs()`.
-- Annotate data with motif indicators or counts using `add_motifs_lgl()` and
-  `add_motifs_int()`.
+- Combine `have_motifs()` or `count_motifs()` with data-manipulation code
+  for annotations; the former `add_motifs_lgl()` and `add_motifs_int()` APIs
+  have been removed.
+- For unresolved floating parts or substituents, check `strict_floating`
+  semantics before interpreting presence or counts.
 - Discover known motifs with `db_motifs()`, `db_motif_info()`, and
   `is_known_motif()`; retrieve structures/alignments with
   `get_motif_structure()` and `get_motif_alignment()` and visualize matches
   with `view_motif()`.
+
+### `glyrex`: structural regular-expression queries
+
+- Compile reusable queries with `rex_compile()`; detect/count with
+  `rex_detect()` / `rex_count()`, or select glycans/indices with
+  `rex_subset()` / `rex_which()`.
+- Extract matching fragments with `rex_extract()` / `rex_extract_all()`;
+  locate nodes and edges with `rex_locate()` / `rex_locate_all()`; retrieve
+  matches and named captures with `rex_match()` / `rex_match_all()`.
+- Use `glymotif` for explicit substructure motifs and `glyrex` for residue
+  classes, linkage constraints, branches, exclusions/lookaround, repetition,
+  anchors, or captures. Patterns traverse from non-reducing to reducing ends;
+  they are structural queries, not regex searches over serialized strings.
+- Read `vignette("glyco-regex-syntax", package = "glyrex")` before writing
+  patterns. Inputs can be supported glycan strings, `glyrepr_structure`
+  vectors, or compatible graphs. Only connected rooted trees are supported;
+  floating topology and floating substituents are rejected. Structural traces
+  may overlap, so counts need not equal text-regex counts.
 
 ### `glydet`: meta-properties, motifs, and derived traits
 
@@ -192,6 +260,11 @@ table parser:
 - Construct custom total, proportion, ratio, weighted-sum, or weighted-mean
   traits with `total()`, `prop()`, `ratio()`, `wsum()`, and `wmean()`; inspect
   definitions with `explain_trait()` / `explain_traits()`.
+- Generate candidate trait functions from natural language with experimental
+  `make_trait()` / `make_traits()`; these use an LLM provider and require manual
+  verification of the generated formulas.
+- Use `n_glycan_type(merge_mannose = TRUE)` when the requested classification
+  combines high-mannose and paucimannose into oligo-mannose.
 
 ### `glydraw`: SNFG rendering and ggplot2 integration
 
@@ -201,6 +274,11 @@ table parser:
 - Place glycan cartoons at ggplot2 positions with `geom_glycan()`, use them as
   axis labels with `scale_x_glycan()` / `scale_y_glycan()`, and use them as
   legend labels with `guide_glycan()`.
+- Annotate ComplexHeatmap rows/columns with `anno_glycan()` and ggraph nodes
+  with `geom_node_glycan()`.
+- Draw a sketch-style cartoon with `draw_cartoon_sketch()`; choose rendering
+  presets with `style_snfg()`, `style_glydraw()`, `style_glygen()`, or
+  `style_glycoworkbench()`.
 
 ## Databases, annotation, biosynthesis, and function
 
@@ -210,7 +288,9 @@ table parser:
   `glydb_compositions()`, and available organism filters with
   `glydb_species()`.
 - Resolve GlyTouCan accessions to structure objects with
-  `glytoucan_to_struc()`.
+  `glytoucan_to_struc()`; map back with `struc_to_glytoucan()`.
+  These glydb lookups use bundled data; unmatched accessions do not trigger
+  an online fallback.
 
 ### `glyanno`: mass and hierarchical annotation
 
@@ -218,7 +298,11 @@ table parser:
   mass error with `ppm()`; infer candidate compositions from observed m/z with
   `mz_to_comp()`.
 - Convert compositions to candidate structures with `comp_to_struc()`.
-- Expand partial annotations with `enhance_comp()` and `enhance_struc()`.
+- Expand partial annotations with `enhance_comp()` and `enhance_struc()`;
+  use `enhance_struc_denovo()` for supported topological N-glycan reconstruction.
+- Inspect persistent annotation caches with `glyanno_cache_info()`; build or
+  clear them with `build_glyanno_cache()` / `clear_glyanno_cache()` when needed.
+  Prefer current direct database filters over the deprecated `db` argument.
 - Assign GlyTouCan accessions to structures with `struc_to_glytoucan()`.
 - Use `glyanno_mass_dict()` when a documented workflow needs the package's
   default residue mass dictionary.
@@ -236,6 +320,19 @@ table parser:
   `grow_glycans()`.
 - Find a path between structures with `path_biosynthesis()` or reconstruct a
   broader biosynthetic history with `trace_biosynthesis()`.
+- Use `abstract_enzymes()` for simplified N-glycan activities or
+  `enzymes_from_rnaseq()` to select concrete enzymes from expressed genes.
+  Keep concrete and abstract enzyme collections separate.
+- Use `path_biosynthesis_virtual()` / `trace_biosynthesis_virtual()` for
+  structure-driven possibilities without known enzyme rules; these do not
+  establish biological feasibility.
+- Normalize supported unresolved antenna distributions in topological
+  N-glycans with `normalize_n_glycan()`. Biosynthesis inputs must share a
+  concrete/generic residue type and an intact/topological structure level.
+- Calculate motif-based product/substrate abundance ratios with
+  `product_substrate_ratio()`; these ratios are not measured reaction flux.
+- Read the current network schema: transitions have a list-valued `enzymes`
+  edge attribute rather than parallel edges for individual enzymes.
 
 ### `glyfun`: functional enrichment
 

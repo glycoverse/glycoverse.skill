@@ -37,9 +37,9 @@ stuffing every package manual into its prompt:
 <div align="center">
 
 ```text
-import → organize → clean → analyze → visualize
+import/load → organize → clean → analyze → visualize
                    ↕
- represent → parse → annotate → motifs/traits → draw/pathways
+ represent → parse → annotate → motifs/queries/traits → draw/pathways
 ```
 
 </div>
@@ -88,9 +88,12 @@ Use $glycoverse to review this script for invented or outdated API calls.
 | Area | Packages | Purpose |
 |---|---|---|
 | Ecosystem | `glycoverse` | Install, load, and manage the ecosystem |
-| Omics | `glyexp`, `glyread`, `glyclean`, `glystats`, `glyvis` | Move from experimental data to analysis and communication |
-| Structures | `glyrepr`, `glyparse`, `glymotif`, `glydet`, `glydraw` | Represent, parse, inspect, quantify, and draw glycans |
+| Omics | `glyexp`, `glyread`, `glyhub`, `glyclean`, `glystats`, `glyvis` | Move from experimental data to analysis and communication |
+| Structures | `glyrepr`, `glyparse`, `glymotif`, `glyrex`, `glydet`, `glydraw` | Represent, parse, inspect, quantify, and draw glycans |
 | Specialized | `glydb`, `glyanno`, `glyenzy`, `glyfun` | Database access, annotation, biosynthesis, and enrichment |
+
+The function index covers published releases, with a dated release baseline;
+unreleased development APIs are excluded.
 
 The stable package-routing map lives in
 [`references/packages.md`](references/packages.md). The task-oriented function

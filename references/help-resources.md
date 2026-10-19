@@ -21,7 +21,9 @@ sessionInfo()
 
 For a checkout, read `DESCRIPTION` and record the current Git commit. A checkout
 may be newer than the installed package, so do not mix their documentation
-silently.
+silently. For catalog maintenance, use the published release tag instead of
+checkout HEAD; a function present only on a development branch is not eligible
+for the released-function catalog. See the [release baseline](packages.md#release-baseline).
 
 ## 2. Search the closest authoritative source
 

@@ -1,6 +1,6 @@
 ---
 name: glycoverse
-description: Use the Glycoverse R ecosystem for glycomics, glycoproteomics, and glycan-structure analysis. Apply when discovering whether an existing Glycoverse function provides a requested analysis, selecting packages, designing or implementing workflows, importing or cleaning glyco-omics data, working with experiment containers, running statistics or visualization, parsing or drawing glycans, analyzing motifs, traits, annotations, databases, biosynthesis, or enrichment, troubleshooting Glycoverse code, or finding current package documentation and help.
+description: Use the Glycoverse R ecosystem for glycomics, glycoproteomics, and glycan-structure analysis. Apply when discovering whether an existing Glycoverse function provides a requested analysis, selecting packages, designing or implementing workflows, importing or cleaning glyco-omics data, working with experiment containers, running statistics or visualization, parsing or drawing glycans, querying structural patterns, loading curated public datasets, analyzing motifs, traits, annotations, databases, biosynthesis, or enrichment, troubleshooting Glycoverse code, or finding current package documentation and help.
 ---
 
 # Use Glycoverse
@@ -14,6 +14,8 @@ current package documentation, then reuse and compose the verified public API
 when it covers the requirement. Do not propose new code merely because a
 familiar generic R solution is available; custom code needs an explicit reason
 after this investigation.
+The catalog covers published releases only. Do not add an API merely because
+it exists on a development branch. Check the release baseline in the package map.
 Glycoverse changes frequently, so treat listed functions as discovery candidates
 and verify them against current, version-matched documentation before coding.
 
@@ -45,8 +47,8 @@ state what you searched and why the existing functionality was insufficient.
 
 Use these broad routes only to decide where to begin searching:
 
-- Omics: `glyread` -> `glyexp` -> `glyclean` -> `glystats` -> `glyvis`.
-- Glycan structures: `glyrepr` -> `glyparse` -> `glymotif` / `glydet` ->
+- Omics: `glyread` or `glyhub` -> `glyexp` -> `glyclean` -> `glystats` -> `glyvis`.
+- Glycan structures: `glyrepr` -> `glyparse` -> `glymotif` / `glyrex` / `glydet` ->
   `glydraw`.
 - Specialized work: add `glydb`, `glyanno`, `glyenzy`, or `glyfun` only for
   their specific roles.
