@@ -6,8 +6,9 @@ names below were checked against published release exports and help topics on
 2026-10-19; see the [release baseline](packages.md#release-baseline). Unreleased
 checkout functions are excluded. These are discovery hints, not stable
 signature contracts.
-After selecting candidates, follow [help-resources.md](help-resources.md) to
-verify current arguments, input classes, return values, and deprecations.
+Search the relevant task or package section rather than loading the full
+catalog. Use [help-resources.md](help-resources.md) when verifying candidate
+arguments, input classes, return values, or deprecations.
 
 ## Package index
 

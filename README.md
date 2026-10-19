@@ -121,10 +121,18 @@ and the current-help discovery workflow lives in
 - **Fresh by design:** verify catalog candidates against current documentation
   instead of assuming signatures remain unchanged.
 - **Source-aware:** prefer checked-out source and version-matched installed help.
-- **Progressive:** load detailed references only when the task needs them.
+- **Progressive:** use a small entrypoint to route to the relevant reference or
+  section; focused edits do not require a full documentation pass.
+- **Outcome-driven:** complete and check the requested workflow, with discovery
+  and verification scaled to the change.
 - **Composable:** choose the smallest set of packages that solves the task.
 - **Portable:** follow the standard `SKILL.md` format used by modern coding
   agents and Skillfish.
+
+The instruction structure follows OpenAI's
+[Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra):
+keep the discovery description concise, load guidance by task, and state useful
+boundaries and completion criteria instead of prescribing a fixed itinerary.
 
 ## Links
 

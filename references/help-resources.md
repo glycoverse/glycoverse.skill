@@ -1,10 +1,10 @@
 # Discover current Glycoverse help
 
-Perform this workflow for every substantive Glycoverse coding task. The goal is
-to ground the answer in the exact checkout or installed version whenever
-possible, and otherwise in the newest authoritative online source.
+Use the sections relevant to the question. Ground API claims in the target
+checkout or installed version; use official online documentation when local
+sources are unavailable. Existing evidence for an unchanged call can be reused.
 
-## 1. Establish the version and source context
+## Version context
 
 Determine which situation applies:
 
@@ -12,31 +12,30 @@ Determine which situation applies:
 - **Installed package:** the task concerns code running in a local R library.
 - **No local package:** only online discovery is possible.
 
-For an installed package, record its version and the R session:
+For an installed package, check its version:
 
 ```r
 packageVersion("glyexp")
-sessionInfo()
 ```
 
-For a checkout, read `DESCRIPTION` and record the current Git commit. A checkout
+For a checkout, use `DESCRIPTION` and the current Git revision. A checkout
 may be newer than the installed package, so do not mix their documentation
 silently. For catalog maintenance, use the published release tag instead of
 checkout HEAD; a function present only on a development branch is not eligible
 for the released-function catalog. See the [release baseline](packages.md#release-baseline).
 
-## 2. Search the closest authoritative source
+## Choose an authoritative source
 
 ### In a package checkout
 
-Search these files before the web:
+Use the files that answer the question:
 
-1. `DESCRIPTION` for scope, version, dependencies, and project URLs.
-2. `NAMESPACE` and roxygen source under `R/` for exports and signatures.
-3. `man/*.Rd` for generated function documentation.
-4. `tests/testthat/` for behavior, edge cases, and class contracts.
-5. `vignettes/`, `README.Rmd`, and examples for intended workflows.
-6. `NEWS.md` for migrations, deprecations, and recent behavior changes.
+- `DESCRIPTION` for scope, version, dependencies, and project URLs.
+- `NAMESPACE` and roxygen source under `R/` for exports and signatures.
+- `man/*.Rd` for generated function documentation.
+- `tests/testthat/` for behavior, edge cases, and class contracts.
+- `vignettes/`, `README.Rmd`, and examples for intended workflows.
+- `NEWS.md` for migrations, deprecations, and recent behavior changes.
 
 Use fast targeted searches:
 
@@ -70,6 +69,9 @@ args(glyexp::function_name)
 example("function_name", package = "glyexp")
 ```
 
+Run examples when they help establish behavior and their side effects are in
+scope; reading help or inspecting arguments may be sufficient.
+
 Find workflow documentation shipped with that version:
 
 ```r
@@ -94,16 +96,16 @@ Use current official sources in this order:
 3. Published package/manual: `https://glycoverse.r-universe.dev/`
 4. Ecosystem overview: <https://glycoverse.org.cn/>
 
-On pkgdown, inspect **Reference**, **Articles**, and **Changelog**. If a vignette
+On pkgdown, use **Reference** for calls, **Articles** for workflows, and
+**Changelog** for migrations. If a vignette
 example conflicts with a newer changelog entry or current function reference,
 follow the newer source and verify in code or tests. On GitHub, inspect
-`DESCRIPTION`, `R/`, `man/`, tests, vignettes, and recent releases. Use the
-repository issue tracker for exact errors only after searching current docs and
-closed issues.
+the corresponding files or release tag. Search open and closed issues for
+known errors or fixes when troubleshooting.
 
-## 3. Verify before proposing code
+## API contracts
 
-For every important call, verify:
+For calls being introduced, changed, or diagnosed, establish:
 
 - the function is exported by the package/version in scope;
 - its argument names, defaults, and accepted input classes;
@@ -116,7 +118,7 @@ When a downstream call consumes an upstream result, verify the handoff in both
 packages. Documentation in one package alone does not prove cross-package
 compatibility.
 
-## 4. Reconcile changing documentation
+## Conflicting documentation
 
 Use this precedence:
 
@@ -130,9 +132,18 @@ If sources describe different versions, name the versions and do not combine
 their APIs. If current behavior cannot be verified, label code as conceptual or
 ask for the relevant package version instead of presenting a guess as runnable.
 
-## 5. Diagnose and escalate with evidence
+## Installation
 
-Before diagnosing a failure or filing an issue, collect:
+When installation or a dependency change is part of the request, use the
+current **Installation** section of the target package site. For the complete
+ecosystem, start at <https://glycoverse.github.io/glycoverse/>. Confirm the
+repository and dependency instructions there rather than reusing an old command.
+
+## Troubleshooting and issue reports
+
+Start with the failing public call, its inputs, the exact error or incorrect
+result, and the affected package version. Collect further evidence as needed.
+For a reproducible package-bug report, include:
 
 - a minimal reproducible example;
 - the exact error or warning;
@@ -143,4 +154,5 @@ Before diagnosing a failure or filing an issue, collect:
 
 Search the package's open and closed GitHub issues for the exact error fragment,
 function name, and relevant class name. Use the repository's support or issue
-template when one exists.
+template when one exists. Prepare the report locally; submit it when the user
+has requested or authorized issue filing.

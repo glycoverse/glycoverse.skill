@@ -1,9 +1,9 @@
 # Glycoverse package map
 
-Use this file to identify likely packages. For task-to-function mappings, read
-[functionality-catalog.md](functionality-catalog.md). After choosing candidate
-functions, follow [help-resources.md](help-resources.md) to verify their current
-documentation.
+Use this file to identify likely packages. For task-to-function mappings, search
+the relevant section of [functionality-catalog.md](functionality-catalog.md).
+Use [help-resources.md](help-resources.md) when API or version details need
+verification.
 
 ## Ecosystem management
 

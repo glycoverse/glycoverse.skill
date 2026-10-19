@@ -1,105 +1,55 @@
 ---
 name: glycoverse
-description: Use the Glycoverse R ecosystem for glycomics, glycoproteomics, and glycan-structure analysis. Apply when discovering whether an existing Glycoverse function provides a requested analysis, selecting packages, designing or implementing workflows, importing or cleaning glyco-omics data, working with experiment containers, running statistics or visualization, parsing or drawing glycans, querying structural patterns, loading curated public datasets, analyzing motifs, traits, annotations, databases, biosynthesis, or enrichment, troubleshooting Glycoverse code, or finding current package documentation and help.
+description: Discover and use Glycoverse R APIs for glycomics, glycoproteomics, and glycan analysis. Use when selecting Glycoverse functions, implementing or troubleshooting Glycoverse code, or finding package documentation.
 ---
 
 # Use Glycoverse
 
-Use this skill first as a capability index: determine whether Glycoverse already
-provides the requested analysis before designing a custom implementation.
+Build on existing Glycoverse capabilities. Before implementing an analysis from
+scratch, search the relevant catalog entries and version-matched public API.
+Use custom logic when those APIs do not cover the requirement or the user
+explicitly requests it; for a capability gap, briefly state what was checked
+and why it was insufficient.
 
-Before reinventing a wheel, investigate whether Glycoverse already provides the
-functionality. Search the functionality catalog, relevant package exports, and
-current package documentation, then reuse and compose the verified public API
-when it covers the requirement. Do not propose new code merely because a
-familiar generic R solution is available; custom code needs an explicit reason
-after this investigation.
-The catalog covers published releases only. Do not add an API merely because
-it exists on a development branch. Check the release baseline in the package map.
-Glycoverse changes frequently, so treat listed functions as discovery candidates
-and verify them against current, version-matched documentation before coding.
+## Find the relevant guidance
 
-## Start with the task, not a package guess
+Load only the reference or section needed for the task:
 
-1. Identify whether the task concerns quantitative omics data, glycan
-   structures, or both.
-2. Read [references/functionality-catalog.md](references/functionality-catalog.md)
-   and search for the user's analytical intent, relevant nouns, and likely
-   method names. Use its functions as candidates rather than reimplementing the
-   analysis with generic R code.
-3. Read [references/packages.md](references/packages.md) when package ownership
-   or the broader workflow is unclear.
-4. Follow [references/help-resources.md](references/help-resources.md) to perform
-   a fresh documentation pass for the package versions in scope.
-5. Preserve the container and representation used by the user's existing code
-   unless current documentation requires a conversion.
-6. Verify every proposed function, important argument, input class, and return
-   value against the discovered sources before writing or changing code.
+| Need | Reference |
+|---|---|
+| Discover functions for an analysis or check whether a capability exists | Search [functionality-catalog.md](references/functionality-catalog.md) by analytical intent, method, or package. |
+| Choose packages or identify their responsibilities | [packages.md](references/packages.md) |
+| Check signatures, class contracts, version differences, installation instructions, or an error | The relevant section of [help-resources.md](references/help-resources.md) |
 
-Do not start by writing a custom statistical test, parser, transformation,
-annotation routine, motif algorithm, plot, or enrichment workflow. First search
-the catalog and current package exports for an existing public Glycoverse
-function. Implement custom logic only when verified public APIs do not cover the
-requirement or when the user explicitly requests a custom implementation, and
-state what you searched and why the existing functionality was insufficient.
+A focused edit to an already verified call does not need a new ecosystem-wide
+search. Expand discovery when the task introduces an unfamiliar capability or
+the available evidence does not establish the API contract.
 
-## Compose workflows
+## Glycoverse contracts
 
-Use these broad routes only to decide where to begin searching:
+- Use documented, exported interfaces; avoid `:::` and unexported objects.
+- Treat catalog entries as discovery candidates. The catalog contains
+  published-release APIs only; its dated baseline is in
+  [packages.md](references/packages.md#release-baseline). Development APIs may
+  be used for an explicitly targeted checkout, but do not add them to this
+  release catalog.
+- Match documentation to the target checkout or installed version. Verify the
+  calls being introduced or changed, including input/output classes at package
+  handoffs. Preserve the user's containers and representations unless a
+  documented conversion is needed.
+- When installation is in scope, follow the target package's current
+  **Installation** instructions. A documentation question alone does not call
+  for changing the user's R library.
 
-- Omics: `glyread` or `glyhub` -> `glyexp` -> `glyclean` -> `glystats` -> `glyvis`.
-- Glycan structures: `glyrepr` -> `glyparse` -> `glymotif` / `glyrex` / `glydet` ->
-  `glydraw`.
-- Specialized work: add `glydb`, `glyanno`, `glyenzy`, or `glyfun` only for
-  their specific roles.
+## Complete the requested work
 
-These are not API or dependency guarantees. Confirm the current workflow in the
-relevant package articles. Prefer explicit `package::function()` calls in
-reusable code when current documentation establishes ownership and name
-conflicts could be unclear.
+For discovery questions, identify the relevant public API and documentation.
+For implementation, carry the requested workflow through an appropriate local
+check and repair failures caused by the change. Report what ran and any
+remaining blocker; distinguish runnable code from conceptual examples when
+the target environment is unavailable.
 
-## Verify before coding
-
-Prefer evidence in this order:
-
-1. The checked-out source, tests, and documentation when working in a package
-   repository.
-2. Help from the installed package and its installed vignettes.
-3. The package's current pkgdown reference and articles.
-4. The package source and issue tracker on GitHub.
-
-Do not infer an API from this skill, a package description, an old example, or a
-similarly named function in another package. Check exports, signatures,
-accepted input classes, return types, and examples. State clearly when a package
-is unavailable and the answer relies on online documentation instead of a local
-verification.
-
-## Respect package boundaries
-
-Use only documented, exported Glycoverse interfaces. Do not call internal
-helpers with `:::` or reach into unexported objects, even as a workaround.
-Trust the package's public API and its documented contracts.
-
-If verified use of a public interface exposes a package bug, capture a minimal
-reprex and create an issue in the corresponding package repository. Include the
-public call, exact error or incorrect result, package version, and
-`sessionInfo()`. Do not replace the report with an internal-helper workaround.
-
-## Install only when requested
-
-Do not change the user's R library merely to answer a question. If installation
-is in scope, open the current **Installation** section of the `glycoverse`
-meta-package site or the target package site and follow it exactly. Determine
-whether the user needs the complete ecosystem or one package, and verify the
-current repository and dependency instructions. Do not reuse an installation
-command remembered from this skill or an older conversation.
-
-## Deliver useful answers
-
-- Name the package responsible for each important step.
-- Provide a minimal runnable path before optional extensions.
-- Separate verified current API from conceptual pseudocode.
-- Link the relevant package reference or vignette when the user needs to learn
-  more.
-- For failures, capture the exact error, package versions, `sessionInfo()`, and
-  a minimal reproducible example before diagnosing.
+If a public call exposes a package bug, prepare a minimal reproducible report
+with the version, expected result, and observed behavior. File it when issue
+submission is requested or already authorized. Continue independent work
+within scope. Explicit user instructions take precedence over this guidance.
