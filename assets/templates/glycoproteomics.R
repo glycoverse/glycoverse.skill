@@ -27,13 +27,8 @@ autoplot(pca_res)
 limma_res <- gly_limma(clean_exp)
 get_tidy_result(limma_res)
 
-# Perform motif analysis
-motifs <- c(
-  lewis_by = "dHex(??-?)Hex(??-?)[dHex(??-?)]HexNAc(??-",
-  lewis_ax = "Hex(??-?)[dHex(??-?)]HexNAc(??-",
-  sia_lewis_ax = "NeuAc(??-?)Hex(??-?)[dHex(??-?)]HexNAc(??-"
-)
-motif_exp <- quantify_motifs(clean_exp, motifs)
+# Perform branch motif analysis
+motif_exp <- quantify_motifs(clean_exp, branch_motifs())
 motif_anova_res <- gly_anova(motif_exp)
 get_tidy_result(motif_anova_res, "main_test")
 

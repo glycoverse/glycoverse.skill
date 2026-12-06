@@ -35,13 +35,8 @@ autoplot(pca_res)
 anova_res <- gly_anova(clean_exp, contrasts = "H_vs_C")
 get_tidy_result(anova_res, "main_test")
 
-# Perform motif analysis
-motifs <- c(
-  motif1 = "Neu5Ac(??-?)Gal(??-?)GlcNAc(??-",
-  motif2 = "Gal(??-?)GlcNAc(??-",
-  motif3 = "GlcNAc(??-"
-)
-motif_exp <- quantify_motifs(clean_exp, motifs, alignments = "terminal")
+# Perform branch motif analysis.
+motif_exp <- quantify_motifs(clean_exp, branch_motifs())
 motif_anova_res <- gly_anova(motif_exp)
 get_tidy_result(motif_anova_res, "main_test")
 
