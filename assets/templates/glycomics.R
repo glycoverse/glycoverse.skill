@@ -35,7 +35,7 @@ autoplot(pca_res)
 anova_res <- gly_anova(clean_exp, contrasts = "H_vs_C")
 get_tidy_result(anova_res, "main_test")
 
-# Perform branch motif analysis.
+# Perform branch motif analysis. (only N-glycans)
 motif_exp <- quantify_motifs(clean_exp, branch_motifs())
 motif_anova_res <- gly_anova(motif_exp)
 get_tidy_result(motif_anova_res, "main_test")

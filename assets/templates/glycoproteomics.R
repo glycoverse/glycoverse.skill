@@ -27,7 +27,7 @@ autoplot(pca_res)
 limma_res <- gly_limma(clean_exp)
 get_tidy_result(limma_res)
 
-# Perform branch motif analysis
+# Perform branch motif analysis (only N-glycans)
 motif_exp <- quantify_motifs(clean_exp, branch_motifs())
 motif_anova_res <- gly_anova(motif_exp)
 get_tidy_result(motif_anova_res, "main_test")
