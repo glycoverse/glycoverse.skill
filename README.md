@@ -7,7 +7,7 @@
 ### Give your coding agent a map of the Glycoverse R ecosystem.
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-0f766e?style=for-the-badge)](https://agentskills.io/)
-[![Install with Skillfish](https://img.shields.io/badge/Skillfish-install-2563eb?style=for-the-badge)](https://www.npmjs.com/package/skillfish)
+[![Install with npx skills](https://img.shields.io/badge/npx%20skills-install-2563eb?style=for-the-badge)](https://github.com/vercel-labs/skills)
 [![Glycoverse](https://img.shields.io/badge/Glycoverse-ecosystem-f97316?style=for-the-badge)](https://glycoverse.org.cn/)
 
 <p>
@@ -46,21 +46,15 @@ import/load → organize → clean → analyze → visualize
 
 ## Install
 
-Install directly from this GitHub repository with
-[Skillfish](https://www.npmjs.com/package/skillfish):
+Run the Skills CLI from your project directory:
 
 ```sh
-npx skillfish add glycoverse/glycoverse.skill
+npx skills add glycoverse/glycoverse.skill
 ```
 
-If you already use the global Skillfish CLI:
+To install specifically for Codex, append `-a codex`.
 
-```sh
-skillfish add glycoverse/glycoverse.skill
-```
-
-Skillfish discovers the root [`SKILL.md`](SKILL.md) automatically and installs
-it for the coding agents detected on your machine. This repository does not
+This repository does not
 install or modify any R packages by itself.
 
 ## Use
@@ -127,7 +121,7 @@ and the current-help discovery workflow lives in
   and verification scaled to the change.
 - **Composable:** choose the smallest set of packages that solves the task.
 - **Portable:** follow the standard `SKILL.md` format used by modern coding
-  agents and Skillfish.
+  agents.
 
 The instruction structure follows OpenAI's
 [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra):
@@ -141,7 +135,7 @@ boundaries and completion criteria instead of prescribing a fixed itinerary.
 - [Glycoverse on GitHub](https://github.com/glycoverse)
 - [Glycoverse R-universe](https://glycoverse.r-universe.dev/)
 - [Agent Skills specification](https://agentskills.io/)
-- [Skillfish](https://www.npmjs.com/package/skillfish)
+- [Skills CLI](https://github.com/vercel-labs/skills)
 
 ---
 
