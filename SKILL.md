@@ -19,38 +19,20 @@ and why it was insufficient.
   and nearly all functions in `glyclean`, `glystats`, `glyvis`, `glydet` understand this data structure.
 - Glycoverse uses `glycan_structure()` and `glycan_composition()` in `glyrepr` as the data structures for glycan representations.
 
-## Default omics workflows
+## Default omics templates
 
-When the user asks for an analysis without specifying an objective, select the
-workflow for their experiment. An explicit objective takes precedence.
+When the user requests analysis without a specific objective, adapt the matching
+tutorial TL;DR script to their experiment:
 
-| Experiment | Workflow |
-|---|---|
-| Glycomics | Preprocess → CoDA transformation (`auto_coda()`) → PCA → differential abundance analysis (DEA) |
-| Glycoproteomics | Preprocess → PCA → DEA |
+- [Glycomics template](assets/templates/glycomics.R) for glycan abundance data.
+- [Glycoproteomics template](assets/templates/glycoproteomics.R) for glycopeptide abundance data.
 
-Use `auto_clean()` for data that need the full preprocessing workflow, or apply
-only the remaining steps to partially processed data. Run `gly_pca()` and
-feature-level DEA on the same assay. For glycomics, use the CoDA log-ratios
-directly for both. Choose the DEA model and contrast from the study design.
-If the intended comparison is unclear, proceed with PCA and ask which groups
-to compare before running DEA.
-
-For either experiment, check the glycan type and structural annotations. When
-structures are missing and compositions are available, ask whether the user
-wants to infer candidate structures from composition. Continue the main workflow
-while awaiting their choice. If they agree, use 
-`comp_to_struc(return_best = TRUE, structure_level = "topological")` and label
-results based on those annotations as inferred.
-
-When N-glycans have supplied or inferred structures, add **both** analyses below.
-Start each from preprocessed linear abundances, before any CoDA transformation.
-For glycoproteomics, use glycoforms with structures at each glycosite (`gfs`).
-Apply the same study comparison to each resulting assay.
-
-- **Derived traits.** Run `derive_traits()`, then DEA on the trait values.
-- **Branch motifs.** Run `quantify_motifs(exp, motifs = branch_motifs())`,
-  then DEA on the motif abundances.
+Match the importer, sample labels, groups and statistical comparisons to the
+study design. If the comparison is unclear, run PCA and ask before DEA.
+Use supplied N-glycan structures for motif and derived trait analyses. With
+composition-only input, ask before using the tutorial's structure inference
+step, use the study species, and label inferred annotations. If inference is
+declined, omit structure-dependent steps and retain the composition-level analysis.
 
 ## Best practices
 
