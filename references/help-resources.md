@@ -22,7 +22,7 @@ For a checkout, use `DESCRIPTION` and the current Git revision. A checkout
 may be newer than the installed package, so do not mix their documentation
 silently. For catalog maintenance, use the published release tag instead of
 checkout HEAD; a function present only on a development branch is not eligible
-for the released-function catalog. See the [release baseline](packages.md#release-baseline).
+for the released-function catalog.
 
 ## Choose an authoritative source
 

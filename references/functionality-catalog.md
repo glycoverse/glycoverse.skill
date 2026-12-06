@@ -3,9 +3,8 @@
 Use this catalog to translate an analysis request into candidate packages and
 public functions. Search it before implementing an analysis from scratch. The
 names below were checked against published release exports and help topics on
-2026-10-19; see the [release baseline](packages.md#release-baseline). Unreleased
-checkout functions are excluded. These are discovery hints, not stable
-signature contracts.
+2026-10-19. Unreleased checkout functions are excluded. These are discovery
+hints, not stable signature contracts.
 Search the relevant task or package section rather than loading the full
 catalog. Use [help-resources.md](help-resources.md) when verifying candidate
 arguments, input classes, return values, or deprecations.

@@ -39,11 +39,11 @@ declined, omit structure-dependent steps and retain the composition-level analys
 
 - Follow the best practices in tidy R coding.
 - You don't need to load `SummarizedExperiment` once `glyexp` is loaded.
-- Use the `dplyt`-style functions in `glyexp` for SE manipulation.
+- Use the `dplyr`-style functions in `glyexp` for SE manipulation.
 - Use `auto_clean()` for preprocessing unless the user asks for something else.
 - Do not calculate derived traits based on compositions unless the user asks for it.
 - Use built-in derived traits unless the user asks for other traits.
-- `derived_traits()` and `quantify_motifs()` return `SummarizedExperiment` objects that can be passed to `glystats` functions.
+- `derive_traits()` and `quantify_motifs()` return `SummarizedExperiment` objects that can be passed to `glystats` functions.
 - Let `glystats` handle multi-comparison adjustment.
 
 ## Find the relevant guidance
@@ -60,4 +60,3 @@ After reading the catalog, use the references below as needed.
 
 - Use documented, exported interfaces; avoid `:::` and unexported objects.
 - Use `library(glycoverse)` whenever a core glycoverse package is needed. Do not use `pkg::fun()` format.
-- 

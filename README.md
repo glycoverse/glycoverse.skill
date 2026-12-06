@@ -12,7 +12,8 @@
 
 <p>
   A compact, source-aware skill that helps AI coding agents choose the right
-  Glycoverse packages and discover authoritative, up-to-date help.
+  Glycoverse packages, follow idiomatic analysis workflows, and verify APIs
+  against authoritative, up-to-date documentation.
 </p>
 
 </div>
@@ -21,18 +22,26 @@
 
 ## What your agent learns
 
-This skill gives an agent the context it needs to navigate Glycoverse without
-stuffing every package manual into its prompt:
+This skill equips a coding agent to work effectively with Glycoverse without
+stuffing every package manual into its context:
 
-- the broad responsibility of every Glycoverse package;
-- concrete task-to-function mappings for every package, so existing analyses
-  are discovered before custom code is written;
-- how to find installed R help, pkgdown references, vignettes, source code,
-  examples, changelogs, and issue trackers;
-- how to verify functions and arguments against the live API before proposing
-  code;
-- where to find the current ecosystem and individual-package installation
-  instructions.
+- **Ecosystem map:** the role of all 17 Glycoverse packages and core data
+  containers (`GlycomicSE`, `GlycoproteomicSE`, `glycan_structure()`, and
+  `glycan_composition()`).
+- **Task-to-function discovery:** concrete mappings from analytical tasks to
+  published Glycoverse functions, so native APIs are reused before custom R
+  code is written.
+- **Workflow templates & conventions:** end-to-end R templates for
+  [glycomics](assets/templates/glycomics.R) and
+  [glycoproteomics](assets/templates/glycoproteomics.R) — covering import,
+  `auto_clean()`, PCA, differential expression, motif quantification, derived
+  traits, and study-design guardrails.
+- **Live API verification:** how to inspect local package checkouts,
+  installed R help, vignettes, pkgdown sites, changelogs, and GitHub issues
+  to confirm signatures against the active package version.
+- **Current installation guidance:** where to look up authoritative ecosystem
+  and per-package installation instructions instead of relying on stale
+  commands.
 
 <div align="center">
 
@@ -46,27 +55,35 @@ import/load → organize → clean → analyze → visualize
 
 ## Install
 
-Run the Skills CLI from your project directory:
+Install from your project directory using the
+[Skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
 npx skills add glycoverse/glycoverse.skill
 ```
 
-To install specifically for Codex, append `-a codex`.
+To install specifically for Codex, append `-a codex`:
 
-This repository does not
-install or modify any R packages by itself.
+```sh
+npx skills add glycoverse/glycoverse.skill -a codex
+```
+
+> [!NOTE]
+> Installing this skill only adds agent instructions — it does not install or
+> modify any R packages in your environment.
 
 ## Use
 
-Invoke the skill explicitly when your agent supports named skills:
+Once installed, compatible coding agents load the skill automatically on
+Glycoverse tasks. When your agent supports explicit skill mentions (such as
+`$glycoverse` in Codex), you can invoke it directly:
 
 ```text
 Use $glycoverse to build an R workflow that imports pGlyco3 results,
 cleans the experiment, runs differential analysis, and plots the result.
 ```
 
-It also supports focused questions:
+It works equally well for targeted discovery and code review:
 
 ```text
 Use $glycoverse to find the right package and current documentation for
@@ -74,7 +91,7 @@ parsing WURCS and searching for a glycan motif.
 ```
 
 ```text
-Use $glycoverse to review this script for invented or outdated API calls.
+Use $glycoverse to review this R script for invented or outdated Glycoverse API calls.
 ```
 
 ## Package map
@@ -82,56 +99,58 @@ Use $glycoverse to review this script for invented or outdated API calls.
 | Area | Packages | Purpose |
 |---|---|---|
 | Ecosystem | `glycoverse` | Install, load, and manage the ecosystem |
-| Omics | `glyexp`, `glyread`, `glyhub`, `glyclean`, `glystats`, `glyvis` | Move from experimental data to analysis and communication |
+| Omics | `glyexp`, `glyread`, `glyhub`, `glyclean`, `glystats`, `glyvis` | Move from experimental data to analysis and visualization |
 | Structures | `glyrepr`, `glyparse`, `glymotif`, `glyrex`, `glydet`, `glydraw` | Represent, parse, inspect, quantify, and draw glycans |
 | Specialized | `glydb`, `glyanno`, `glyenzy`, `glyfun` | Database access, annotation, biosynthesis, and enrichment |
 
-The function index covers published releases, with a dated release baseline;
-unreleased development APIs are excluded.
-
-The stable package-routing map lives in
-[`references/packages.md`](references/packages.md). The task-oriented function
-index lives in
+The function index covers published releases only and excludes unreleased
+development APIs. Package links live in
+[`references/packages.md`](references/packages.md), task-to-function
+discovery lives in
 [`references/functionality-catalog.md`](references/functionality-catalog.md),
-and the current-help discovery workflow lives in
-[`references/help-resources.md`](references/help-resources.md).
+live documentation lookup lives in
+[`references/help-resources.md`](references/help-resources.md), and
+end-to-end R starter scripts live in [`assets/templates/`](assets/templates/).
 
 ## Repository layout
 
 ```text
 .
-├── SKILL.md                     # Agent workflow and routing instructions
-├── agents/openai.yaml           # Optional Codex-facing UI metadata
+├── SKILL.md                     # Skill entrypoint, core concepts, and workflow rules
+├── agents/
+│   └── openai.yaml              # Optional Codex UI metadata
+├── assets/
+│   ├── glycoverse-skill.png     # Skill icon
+│   └── templates/
+│       ├── glycomics.R          # End-to-end glycomics workflow template
+│       └── glycoproteomics.R    # End-to-end glycoproteomics workflow template
 └── references/
     ├── functionality-catalog.md # Task-to-function discovery index
-    ├── help-resources.md        # Authoritative documentation workflow
-    └── packages.md              # Package catalog and selection guide
+    ├── help-resources.md        # Authoritative documentation and verification workflow
+    └── packages.md              # Package overview and documentation links
 ```
 
 ## Design principles
 
-- **Capability-aware:** search a concrete function index before rebuilding an
-  analysis from generic components.
-- **Fresh by design:** verify catalog candidates against current documentation
-  instead of assuming signatures remain unchanged.
-- **Source-aware:** prefer checked-out source and version-matched installed help.
-- **Progressive:** use a small entrypoint to route to the relevant reference or
-  section; focused edits do not require a full documentation pass.
-- **Outcome-driven:** complete and check the requested workflow, with discovery
-  and verification scaled to the change.
-- **Composable:** choose the smallest set of packages that solves the task.
-- **Portable:** follow the standard `SKILL.md` format used by modern coding
-  agents.
-
-The instruction structure follows OpenAI's
-[Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra):
-keep the discovery description concise, load guidance by task, and state useful
-boundaries and completion criteria instead of prescribing a fixed itinerary.
+- **Capability-first:** check the task-to-function index before rebuilding an
+  analysis from generic R components.
+- **Template-backed:** ground glycomics and glycoproteomics pipelines in
+  tutorial-derived R templates and study-design guardrails.
+- **Fresh by design:** treat catalog entries as discovery hints and verify
+  signatures against current documentation rather than assuming APIs stay
+  unchanged.
+- **Source-aware:** prefer checked-out package source and version-matched
+  installed R help over online docs or memory.
+- **Composable:** load supporting references on demand and choose the
+  smallest set of packages that solves the task.
+- **Portable:** follow the open [Agent Skills](https://agentskills.io/)
+  `SKILL.md` format used across modern coding agents.
 
 ## Links
 
 - [Glycoverse website](https://glycoverse.org.cn/)
 - [Glycoverse documentation](https://glycoverse.github.io/glycoverse/)
+- [Glycoverse tutorials](https://glycoverse.github.io/glycoverse-tutorial/)
 - [Glycoverse on GitHub](https://github.com/glycoverse)
 - [Glycoverse R-universe](https://glycoverse.r-universe.dev/)
 - [Agent Skills specification](https://agentskills.io/)
@@ -140,5 +159,5 @@ boundaries and completion criteria instead of prescribing a fixed itinerary.
 ---
 
 <div align="center">
-  <sub>Built for agents that should check the docs before they write the pipeline.</sub>
+  <sub>Built for coding agents that check the docs before writing the pipeline.</sub>
 </div>
