@@ -5,8 +5,10 @@ description: Discover and use Glycoverse R APIs for glycomics, glycoproteomics, 
 
 # Use Glycoverse
 
-Build on existing Glycoverse capabilities. Before implementing an analysis from
-scratch, search the relevant catalog entries and version-matched public API.
+Every time you use this skill, first read the full
+[functionality catalog](references/functionality-catalog.md).
+Use its entries to identify existing capabilities and verify the relevant
+public API against the target package version.
 Use custom logic when those APIs do not cover the requirement or the user
 explicitly requests it; for a capability gap, briefly state what was checked
 and why it was insufficient.
@@ -45,7 +47,7 @@ Apply the same study comparison to each resulting assay.
 
 ## Find the relevant guidance
 
-Load only the reference or section needed for the task:
+After reading the catalog, use the references below as needed.
 
 | Need | Reference |
 |---|---|
