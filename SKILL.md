@@ -1,6 +1,6 @@
 ---
 name: glycoverse
-description: Discover and use Glycoverse R APIs for glycomics, glycoproteomics, and glycan analysis. Use when analyzing omics data without a specific objective, selecting Glycoverse functions, implementing or troubleshooting Glycoverse code, or finding package documentation.
+description: Discover and use Glycoverse R APIs for glycomics, glycoproteomics, and glycan analysis. Use when analyzing glycomics or glycoproteomics data, selecting Glycoverse functions, implementing or troubleshooting Glycoverse code, or finding package documentation.
 ---
 
 # Use Glycoverse
@@ -19,10 +19,11 @@ and why it was insufficient.
   and nearly all functions in `glyclean`, `glystats`, `glyvis`, `glydet` understand this data structure.
 - Glycoverse uses `glycan_structure()` and `glycan_composition()` in `glyrepr` as the data structures for glycan representations.
 
-## Default omics templates
+## Required reading by experiment type
 
-When the user requests analysis without a specific objective, adapt the matching
-tutorial TL;DR script to their experiment:
+After reading the functionality catalog, always read the template matching the
+experiment type before starting a glycomics or glycoproteomics analysis. Adapt
+the relevant steps to the user's objective.
 
 - [Glycomics template](assets/templates/glycomics.R) for glycan abundance data.
 - [Glycoproteomics template](assets/templates/glycoproteomics.R) for glycopeptide abundance data.
