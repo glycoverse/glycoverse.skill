@@ -1,6 +1,6 @@
 ---
 name: glycoverse
-description: Discover and use Glycoverse R APIs for glycomics, glycoproteomics, and glycan analysis. Use when selecting Glycoverse functions, implementing or troubleshooting Glycoverse code, or finding package documentation.
+description: Discover and use Glycoverse R APIs for glycomics, glycoproteomics, and glycan analysis. Use when analyzing omics data without a specific objective, selecting Glycoverse functions, implementing or troubleshooting Glycoverse code, or finding package documentation.
 ---
 
 # Use Glycoverse
@@ -10,6 +10,38 @@ scratch, search the relevant catalog entries and version-matched public API.
 Use custom logic when those APIs do not cover the requirement or the user
 explicitly requests it; for a capability gap, briefly state what was checked
 and why it was insufficient.
+
+## Default omics workflows
+
+When the user asks for an analysis without specifying an objective, select the
+workflow for their experiment. An explicit objective takes precedence.
+
+| Experiment | Workflow |
+|---|---|
+| Glycomics | Preprocess → CoDA transformation (`auto_coda()`) → PCA → differential abundance analysis (DEA) |
+| Glycoproteomics | Preprocess → PCA → DEA |
+
+Use `auto_clean()` for data that need the full preprocessing workflow, or apply
+only the remaining steps to partially processed data. Run `gly_pca()` and
+feature-level DEA on the same assay. For glycomics, use the CoDA log-ratios
+directly for both. Choose the DEA model and contrast from the study design.
+If the intended comparison is unclear, proceed with PCA and ask which groups
+to compare before running DEA.
+
+For either experiment, check the glycan type and structural annotations. When
+structures are missing and compositions are available, ask whether the user
+wants to infer candidate structures from composition. Continue the main workflow
+while awaiting their choice. If they agree, use `comp_to_struc()` and label
+results based on those annotations as inferred.
+
+When N-glycans have supplied or inferred structures, add **both** analyses below.
+Start each from preprocessed linear abundances, before any CoDA transformation.
+For glycoproteomics, use glycoforms with structures at each glycosite (`gfs`).
+Apply the same study comparison to each resulting assay.
+
+- **Derived traits.** Run `derive_traits()`, then DEA on the trait values.
+- **Branch motifs.** Run `quantify_motifs(exp, motifs = branch_motifs())`,
+  then DEA on the motif abundances.
 
 ## Find the relevant guidance
 
