@@ -13,6 +13,12 @@ Use custom logic when those APIs do not cover the requirement or the user
 explicitly requests it; for a capability gap, briefly state what was checked
 and why it was insufficient.
 
+## Key concepts of glycoverse
+
+- Glycoverse uses `GlycomicSE` and `GlycoproteomicSE` in `glyexp` as the universal data container,
+  and nearly all functions in `glyclean`, `glystats`, `glyvis`, `glydet` understand this data structure.
+- Glycoverse uses `glycan_structure()` and `glycan_composition()` in `glyrepr` as the data structures for glycan representations.
+
 ## Default omics workflows
 
 When the user asks for an analysis without specifying an objective, select the
@@ -33,7 +39,8 @@ to compare before running DEA.
 For either experiment, check the glycan type and structural annotations. When
 structures are missing and compositions are available, ask whether the user
 wants to infer candidate structures from composition. Continue the main workflow
-while awaiting their choice. If they agree, use `comp_to_struc()` and label
+while awaiting their choice. If they agree, use 
+`comp_to_struc(return_best = TRUE, structure_level = "topological")` and label
 results based on those annotations as inferred.
 
 When N-glycans have supplied or inferred structures, add **both** analyses below.
@@ -45,6 +52,17 @@ Apply the same study comparison to each resulting assay.
 - **Branch motifs.** Run `quantify_motifs(exp, motifs = branch_motifs())`,
   then DEA on the motif abundances.
 
+## Best practices
+
+- Follow the best practices in tidy R coding.
+- You don't need to load `SummarizedExperiment` once `glyexp` is loaded.
+- Use the `dplyt`-style functions in `glyexp` for SE manipulation.
+- Use `auto_clean()` for preprocessing unless the user asks for something else.
+- Do not calculate derived traits based on compositions unless the user asks for it.
+- Use built-in derived traits unless the user asks for other traits.
+- `derived_traits()` and `quantify_motifs()` return `SummarizedExperiment` objects that can be passed to `glystats` functions.
+- Let `glystats` handle multi-comparison adjustment.
+
 ## Find the relevant guidance
 
 After reading the catalog, use the references below as needed.
@@ -55,35 +73,8 @@ After reading the catalog, use the references below as needed.
 | Choose packages or identify their responsibilities | [packages.md](references/packages.md) |
 | Check signatures, class contracts, version differences, installation instructions, or an error | The relevant section of [help-resources.md](references/help-resources.md) |
 
-A focused edit to an already verified call does not need a new ecosystem-wide
-search. Expand discovery when the task introduces an unfamiliar capability or
-the available evidence does not establish the API contract.
-
-## Glycoverse contracts
+## Global Coding Conventions
 
 - Use documented, exported interfaces; avoid `:::` and unexported objects.
-- Treat catalog entries as discovery candidates. The catalog contains
-  published-release APIs only; its dated baseline is in
-  [packages.md](references/packages.md#release-baseline). Development APIs may
-  be used for an explicitly targeted checkout, but do not add them to this
-  release catalog.
-- Match documentation to the target checkout or installed version. Verify the
-  calls being introduced or changed, including input/output classes at package
-  handoffs. Preserve the user's containers and representations unless a
-  documented conversion is needed.
-- When installation is in scope, follow the target package's current
-  **Installation** instructions. A documentation question alone does not call
-  for changing the user's R library.
-
-## Complete the requested work
-
-For discovery questions, identify the relevant public API and documentation.
-For implementation, carry the requested workflow through an appropriate local
-check and repair failures caused by the change. Report what ran and any
-remaining blocker; distinguish runnable code from conceptual examples when
-the target environment is unavailable.
-
-If a public call exposes a package bug, prepare a minimal reproducible report
-with the version, expected result, and observed behavior. File it when issue
-submission is requested or already authorized. Continue independent work
-within scope. Explicit user instructions take precedence over this guidance.
+- Use `library(glycoverse)` whenever a core glycoverse package is needed. Do not use `pkg::fun()` format.
+- 
