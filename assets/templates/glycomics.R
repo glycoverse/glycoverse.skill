@@ -15,13 +15,6 @@ raw_exp <- read_glyhunter(
 ) |>
   filter_col(group != "QC") |>
   mutate_col(group = factor(group, levels = c("H", "M", "Y", "C"))) |>
-  mutate_row(
-    glycan_structure = glyanno::comp_to_struc(
-      glycan_composition, species = "Homo sapiens", glycan_type = "N",
-      structure_level = "topological", return_best = TRUE
-    )
-  ) |>
-  filter_row(!is.na(glycan_structure)) |>
   standardize_variable()
 
 # Preprocess the data
