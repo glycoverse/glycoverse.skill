@@ -27,12 +27,15 @@ raw_exp <- read_glyhunter(
 # Preprocess the data
 clean_exp <- auto_clean(raw_exp)
 
+# CoDA transformation
+coda_exp <- auto_coda(clean_exp)
+
 # Perform PCA
-pca_res <- gly_pca(clean_exp)
+pca_res <- gly_pca(coda_exp)
 autoplot(pca_res)
 
 # Perform differential expression analysis
-anova_res <- gly_anova(clean_exp, contrasts = "H_vs_C")
+anova_res <- gly_anova(coda_exp, contrasts = "H_vs_C")
 get_tidy_result(anova_res, "main_test")
 
 # Perform branch motif analysis. (only N-glycans)
