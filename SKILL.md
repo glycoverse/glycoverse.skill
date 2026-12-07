@@ -5,10 +5,11 @@ description: Discover and use Glycoverse R APIs for glycomics, glycoproteomics, 
 
 # Use Glycoverse
 
-Every time you use this skill, first read the full
-[functionality catalog](references/functionality-catalog.md).
-Use its entries to identify existing capabilities and verify the relevant
-public API against the target package version.
+If the function is known, go directly to its help in the target package
+version. See [help resources](references/help-resources.md) for verification.
+If only the analytical goal is known, search the relevant section of the
+[functionality catalog](references/functionality-catalog.md) by task, method,
+or package, then verify the candidate function in the target version.
 Use custom logic when those APIs do not cover the requirement or the user
 explicitly requests it; for a capability gap, briefly state what was checked
 and why it was insufficient.
@@ -21,8 +22,8 @@ and why it was insufficient.
 
 ## Required reading by experiment type
 
-After reading the functionality catalog, always read the template matching the
-experiment type before starting a glycomics or glycoproteomics analysis. Adapt
+Before starting a glycomics or glycoproteomics analysis, read the template
+matching the experiment type. Adapt
 the relevant steps to the user's objective.
 
 - [Glycomics template](assets/templates/glycomics.R) for glycan abundance data.
@@ -47,8 +48,6 @@ declined, omit structure-dependent steps and retain the composition-level analys
 - Let `glystats` handle multi-comparison adjustment.
 
 ## Find the relevant guidance
-
-After reading the catalog, use the references below as needed.
 
 | Need | Reference |
 |---|---|
