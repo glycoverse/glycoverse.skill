@@ -79,18 +79,17 @@ arguments, input classes, return values, or deprecations.
   `metadata()` (also re-exported by glyexp), and use `dim()`, `rownames()`, and
   `colnames()` for dimensions and identifiers. Use the `tibble::as_tibble()`
   method for long-format tables with selected annotations.
-- Read glycan type from `metadata(x)$glycan_type`. In the release baseline,
-  `get_glycan_type()` is a deprecated legacy-container accessor; its support
-  for modern containers is not yet released.
+- Use `get_glycan_type()` and `get_scale()` with glyexp 0.19.0 or later to
+  inspect glycan type and abundance scale. Use `set_glycan_type()` and
+  `set_scale()` to update metadata. Changing scale metadata does not transform
+  the abundance values.
 - Manipulate sample columns with `arrange_col()`, `filter_col()`,
   `mutate_col()`, `rename_col()`, `select_col()`, the `slice_*_col()` family,
   and the `*_join_col()` family. Use the corresponding `*_row()` functions for
-  variables. Verify legacy `*_obs()` and `*_var()` aliases before using them.
+  variables.
 - Normalize variable identifiers with `standardize_variable()` and summarize a
   glycoproteomics experiment as a pseudo-glycome with `as_pseudo_glycome()`;
   use `as_pseudo_glycomes()` for one `GlycomicSE` per glycosite.
-- Use `as_se()`, `from_se()`, and the legacy `experiment()` accessors only when
-  current documentation and the object's container generation require them.
 
 ### `glyread`: vendor and search-engine imports
 
